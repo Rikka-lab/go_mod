@@ -36,16 +36,35 @@ type ver struct {
 	y int
 }
 
-func main() {
-	a := make([]int, 3, 5)
-	fmt.Println(a, len(a), cap(a))
-	fmt.Println(a[2])
-	a = append(a, 2)
-	var pow = []int{1, 2, 4, 8, 16, 32, 64, 128}
-	fmt.Println(pow)
-	for i, v := range pow {
-		fmt.Println(i, v)
-		v = 0
+func bs(base int, nums ...int) int {
+	total := base
+	for _, n := range nums {
+		total += n
 	}
-	fmt.Println(pow)
+	return total
+}
+
+// a 函数：直接调用 b 进行计算，参数透传
+func as(base int, nums ...int) int {
+	return bs(base, nums...)
+}
+
+func main3() {
+	var a [3]int = [3]int{1, 2, 3}
+	b := a[0:2]
+	c := b
+	c = append(c, 4)
+	fmt.Println(a, b, c)
+	nums := new([5]int)
+	fmt.Println(nums[0])
+	str := "12"
+	var str1 []byte = []byte{'0', '1', '2'}
+	str1 = append(str1, " that is a int"...)
+	fmt.Println(str, str1, len(str1), cap(str1))
+	copy(str1, str)
+	fmt.Println(str, str1, len(str1), cap(str1))
+	aa := struct{ x int }{x: 1}
+	fmt.Println(aa)
+	nn := make([]int, 3, 5)
+	fmt.Println(as(2, nn...))
 }
