@@ -34,7 +34,7 @@ func sing(c singinterface) {
 func print1(val any) {
 	fmt.Println(val)
 }
-func main() {
+func main7() {
 	t1 := time.Now()
 	c := chicken{name: "chicken"}
 	fmt.Println(c)
